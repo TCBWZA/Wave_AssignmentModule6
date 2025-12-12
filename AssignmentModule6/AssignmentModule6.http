@@ -1,0 +1,6 @@
+@AssignmentModule6_HostAddress = http://localhost:5030
+
+GET {{AssignmentModule6_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
