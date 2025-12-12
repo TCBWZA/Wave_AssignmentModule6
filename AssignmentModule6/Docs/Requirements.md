@@ -4,7 +4,7 @@
 2. **API Client Functionality**:
 	1. Implement a class named `ApiClient` that can perform HTTP requests.
 	   - Use `HttpClient` for making HTTP requests. (You may use RestSharp if you wish to.)
-	   - Include methods `GetAsync`, `PostAsync`, `DeleteAsync` and `GetfromJSON` for the required endpoints mentioned in 12.
+	   - Include methods `GetAsync`, `PostAsync`, `DeleteAsync` and `GetfromJSON` for the required endpoints mentioned in 12. (If using HttpClient)
 	2. **Error Handling**:
 	   - Implement robust error handling for network issues and HTTP errors.
 	3. **Configuration**:
