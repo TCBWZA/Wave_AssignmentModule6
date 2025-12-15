@@ -11,7 +11,7 @@ namespace AssignmentModule6.Classes
     public class Customer
     {
         [Required(ErrorMessage = "Id is required.")]
-        [Range(0, int.MaxValue, ErrorMessage = "Id must be greater than or equal zero.")]
+        [Range(0, long.MaxValue, ErrorMessage = "Id must be greater than or equal zero.")]
         public long Id { get; set; }
         public string? Name { get; set; }
         public string? Email { get; set; }
