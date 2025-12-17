@@ -125,7 +125,7 @@ public class InvoicesController : ControllerBase
             return Conflict(new { message = $"Invoice {invoice.InvoiceNumber} for customer {invoice.CustomerId} already exists" });
         }
 
-        var success = AppDB.AddInvoice((int)invoice.CustomerId, invoice.InvoiceDate, invoice.InvoiceNumber, invoice.Amount);
+        var success = AppDB.AddInvoice(invoice);
         
         if (!success)
         {
