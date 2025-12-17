@@ -78,7 +78,7 @@ public class CustomersController : ControllerBase
         if (customer.Id <= 0)
         {
             _logger.LogDebug("CreateCustomer: Invalid customer ID {CustomerId}", customer.Id);
-            return BadRequest(new { message = "Customer ID must be greater than 0" });
+            return BadRequest(new { message = "Customer ID must be greater than 0 (400)" });
         }
 
         var existingCustomer = AppDB.FindCustomer(customer.Id);
