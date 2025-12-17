@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using AssignmentModule6.Classes;
-using AssignmentModule6;
 using AssignmentModule6.Attributes;
 
 namespace AssignmentModule6.Controllers;
@@ -101,7 +100,13 @@ public class InvoicesController : ControllerBase
 
         if (!ModelState.IsValid)
         {
-            _logger.LogDebug("CreateInvoice: Model state is invalid");
+            var errors = ModelState
+                .Where(x => x.Value.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+            _logger.LogError("CreateInvoice: Model state is invalid",errors);
             return BadRequest(ModelState);
         }
 
@@ -121,8 +126,14 @@ public class InvoicesController : ControllerBase
         var existingInvoice = AppDB.FindInvoice(invoice.InvoiceNumber);
         if (existingInvoice != null)
         {
-            _logger.LogDebug("CreateInvoice: Invoice {InvoiceNumber} already exists", invoice.InvoiceNumber);
+            _logger.LogDebug("CreateInvoice: Invoice {invoicenumber} already exists", invoice.InvoiceNumber);
             return Conflict(new { message = $"Invoice {invoice.InvoiceNumber} for customer {invoice.CustomerId} already exists" });
+        }
+        existingInvoice = AppDB.FindInvoice(invoice.Id);
+        if (existingInvoice != null)
+        {
+            _logger.LogDebug("CreateInvoice: Invoice {invoice.Id} already exists", invoice.Id);
+            return Conflict(new { message = $"Invoice {invoice.Id} already exists" });
         }
 
         var success = AppDB.AddInvoice(invoice);

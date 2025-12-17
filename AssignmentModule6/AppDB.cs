@@ -158,20 +158,34 @@ public class AppDB
 
         return null;
     }
-    public static bool AddInvoice(int customerId, DateTime invoiceDate, string invoiceNumber, decimal amount)
+    public static Invoice? FindInvoice(long invoiceId)
     {
-        if (customerId > 0 && !String.IsNullOrWhiteSpace(invoiceNumber))
+        if (invoiceId>0 && _invoices != null && _invoices.Count > 0)
         {
-            Invoice invoice = new Invoice();
-            invoice.InvoiceNumber = invoiceNumber;
-            invoice.CustomerId = customerId;
-            invoice.InvoiceDate = invoiceDate;
-            invoice.Amount = amount;
-            _invoices.Add(invoice);
-            return true;
+            Invoice? invoice = _invoices.Where(i => i.Id == invoiceId).FirstOrDefault();
+
+            if (invoice != null)
+            {
+                return (invoice);
+            }
         }
-        return false;
+
+        return null;
     }
+    //public static bool AddInvoice(int customerId, DateTime invoiceDate, string invoiceNumber, decimal amount)
+    //{
+    //    if (customerId > 0 && !String.IsNullOrWhiteSpace(invoiceNumber))
+    //    {
+    //        Invoice invoice = new Invoice();
+    //        invoice.InvoiceNumber = invoiceNumber;
+    //        invoice.CustomerId = customerId;
+    //        invoice.InvoiceDate = invoiceDate;
+    //        invoice.Amount = amount;
+    //        _invoices.Add(invoice);
+    //        return true;
+    //    }
+    //    return false;
+    //}
     public static bool AddInvoice(Invoice invoice)
     {
         if (invoice != null &&  invoice.CustomerId > 0 && !String.IsNullOrWhiteSpace(invoice.InvoiceNumber))

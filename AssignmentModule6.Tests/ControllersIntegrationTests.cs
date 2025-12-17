@@ -12,7 +12,7 @@ public class ControllersIntegrationTests
 {
     private HttpClient _httpClient = null!;
     private readonly string _validApiToken = "ThisIsANewToken";
-    private const string BaseUrl = "http://localhost:5000/";
+    private const string BaseUrl = "http://localhost:5030/";
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
