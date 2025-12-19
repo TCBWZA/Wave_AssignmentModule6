@@ -370,4 +370,25 @@ public class AppDB
         }
         return false;
     }
+
+    public static bool UpdateCustomer(long id, Customer updatedCustomer)
+    {
+        if (id <= 0 || updatedCustomer == null)
+        {
+            return false;
+        }
+
+        var existingCustomer = FindCustomer(id);
+        if (existingCustomer == null)
+        {
+            return false;
+        }
+
+        // Update only the basic properties (Name and Email)
+        // Do not update Id, Invoices, or PhoneNumbers through this method
+        existingCustomer.Name = updatedCustomer.Name;
+        existingCustomer.Email = updatedCustomer.Email;
+
+        return true;
+    }
 }

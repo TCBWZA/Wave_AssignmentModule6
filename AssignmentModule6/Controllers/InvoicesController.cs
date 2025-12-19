@@ -101,12 +101,12 @@ public class InvoicesController : ControllerBase
         if (!ModelState.IsValid)
         {
             var errors = ModelState
-                .Where(x => x.Value.Errors.Count > 0)
+                .Where(x => x.Value?.Errors.Count > 0)
                 .ToDictionary(
                     kvp => kvp.Key,
-                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                    kvp => kvp.Value?.Errors.Select(e => e.ErrorMessage).ToArray() ?? Array.Empty<string>()
                 );
-            _logger.LogError("CreateInvoice: Model state is invalid",errors);
+            _logger.LogDebug("CreateInvoice: Model state is invalid. Errors: {Errors}", System.Text.Json.JsonSerializer.Serialize(errors));
             return BadRequest(ModelState);
         }
 

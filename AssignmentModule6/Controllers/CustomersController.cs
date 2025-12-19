@@ -101,6 +101,59 @@ public class CustomersController : ControllerBase
     }
 
     /// <summary>
+    /// Update an existing customer
+    /// </summary>
+    /// <param name="id">Customer ID</param>
+    /// <param name="customer">Updated customer object</param>
+    /// <returns>Updated customer</returns>
+    [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public ActionResult<Customer> UpdateCustomer(long id, [FromBody] Customer customer)
+    {
+        _logger.LogDebug("UpdateCustomer: Attempting to update customer with ID {CustomerId}", id);
+
+        if (customer == null)
+        {
+            _logger.LogDebug("UpdateCustomer: Customer data is null");
+            return BadRequest(new { message = "Customer data is required" });
+        }
+
+        if (id <= 0)
+        {
+            _logger.LogDebug("UpdateCustomer: Invalid customer ID {CustomerId}", id);
+            return BadRequest(new { message = "Customer ID must be greater than 0" });
+        }
+
+        var existingCustomer = AppDB.FindCustomer(id);
+        if (existingCustomer == null)
+        {
+            _logger.LogDebug("UpdateCustomer: Customer with ID {CustomerId} not found", id);
+            return NotFound(new { message = $"Customer with ID {id} not found" });
+        }
+
+        var success = AppDB.UpdateCustomer(id, customer);
+        
+        if (!success)
+        {
+            _logger.LogDebug("UpdateCustomer: Failed to update customer with ID {CustomerId}", id);
+            return BadRequest(new { message = "Failed to update customer" });
+        }
+
+        // Retrieve the updated customer with all related data
+        var updatedCustomer = AppDB.FindCustomer(id);
+        if (updatedCustomer != null)
+        {
+            updatedCustomer.PhoneNumbers = AppDB.GetPhoneNumbersByCustomer((int)id);
+            updatedCustomer.Invoices = AppDB.GetInvoicesByCustomer((int)id);
+        }
+
+        _logger.LogDebug("UpdateCustomer: Successfully updated customer with ID {CustomerId}", id);
+        return Ok(updatedCustomer);
+    }
+
+    /// <summary>
     /// Delete a customer by ID (Requires API Key authentication)
     /// </summary>
     /// <param name="id">Customer ID</param>
