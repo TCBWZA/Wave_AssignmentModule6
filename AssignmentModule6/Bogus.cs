@@ -1,24 +1,19 @@
 ﻿using AssignmentModule6.Classes;
 using Bogus;
-using System.Threading;
+
 namespace AssignmentModule6
 {
     public static class Bogus
     {
-        // Generates a list of customers. The parameter is declared with the 'in' modifier
-        // as requested and controls how many customers are created.
+        // Generates a list of customers using globally unique IDs from AppDB
         public static List<Customer> GenerateCustomers(int count)
         {
-            int id = 0;
-
             Faker<Customer> faker = new Faker<Customer>()
                 .CustomInstantiator(f => new Customer
                 {
-                    Id = Interlocked.Increment(ref id),
+                    Id = AppDB.GenerateCustomerId(), // Use thread-safe global ID generator
                     Name = f.Company.CompanyName(),
-                    Email = f.Internet.Email() //,
-                    //PhoneNumbers = GeneratePhoneNumbers(id, f.Random.Int(1, 3)),
-                    //Invoices = GenerateInvoices(id, f.Random.Int(1, 5))
+                    Email = f.Internet.Email()
                 });
 
             List<Customer> list = [];
@@ -30,10 +25,9 @@ namespace AssignmentModule6
             return list;
         }
 
-        // Generates a list of Invoices for a given customer ID.
+        // Generates a list of Invoices for a given customer ID using globally unique IDs
         public static List<Invoice> GenerateInvoices(long custId, in int count)
         {
-            int id = 0;
             Faker<Invoice> faker = new Faker<Invoice>("en_GB")
                 .CustomInstantiator(f =>
                 {
@@ -43,7 +37,7 @@ namespace AssignmentModule6
 
                     Invoice? invoice = new()
                     {
-                        Id = Interlocked.Increment(ref id),
+                        Id = AppDB.GenerateInvoiceId(), // Use thread-safe global ID generator
                         InvoiceNumber = invoiceNumber,
                         InvoiceDate = invoiceDate,
                         Amount = amount,
@@ -64,18 +58,18 @@ namespace AssignmentModule6
 
         private static readonly string[] NumberTypes = new[] { "Mobile", "DirectDial", "Work" };
 
-        // Generates a list of phone numbers for a given customer ID.
+        // Generates a list of phone numbers for a given customer ID using globally unique IDs
         public static List<PhoneNumber> GeneratePhoneNumbers(long custId, int count)
         {
-            int id = 0;
             Faker<PhoneNumber> fakerphone = new Faker<PhoneNumber>("en_GB")
                 .CustomInstantiator(f => new PhoneNumber
                 {
-                    Id = Interlocked.Increment(ref id),
+                    Id = AppDB.GeneratePhoneNumberId(), // Use thread-safe global ID generator
                     CustomerId = custId,
                     Number = f.Phone.PhoneNumber(),
                     Type = f.PickRandom(NumberTypes)
                 });
+            
             List<PhoneNumber> listPhone = [];
             for (int i = 0; i < count; i++)
             {
