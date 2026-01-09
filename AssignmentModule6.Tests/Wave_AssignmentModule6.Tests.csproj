@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AssignmentModule6\AssignmentModule6.csproj" />
+    <ProjectReference Include="..\AssignmentModule6\Wave_AssignmentModule6.csproj" />
   </ItemGroup>
 
   <ItemGroup>
