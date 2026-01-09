@@ -72,7 +72,7 @@ public static long GenerateCustomerId()
 
 ### Read Operations (Lock-Free)
 
-? **No locking needed for:**
+**No locking needed for:**
 - `FindCustomer(long id)`
 - `FindInvoice(long id)` / `FindInvoice(string number)`
 - `FindPhoneNumber(int id)`
@@ -86,7 +86,7 @@ These operations use ConcurrentDictionary's lock-free reads for maximum performa
 
 ### Write Operations (Locked)
 
-?? **Locking applied for:**
+**Locking applied for:**
 
 #### Customer Operations
 ```csharp
@@ -160,10 +160,10 @@ lock (_customerLock)
 ## Concurrency Guarantees
 
 ### Data Integrity
-? **No race conditions** - All write operations are protected  
-? **No lost updates** - Atomic operations ensure no overwrites  
-? **No phantom reads** - Consistent views during operations  
-? **No deadlocks** - Consistent lock ordering  
+- **No race conditions** - All write operations are protected  
+- **No lost updates** - Atomic operations ensure no overwrites  
+- **No phantom reads** - Consistent views during operations  
+- **No deadlocks** - Consistent lock ordering  
 
 ### Consistency Guarantees
 
@@ -219,28 +219,28 @@ Task.WaitAll(
 ## Migration Impact
 
 ### Breaking Changes
-? **None** - All public API signatures remain the same
+**None** - All public API signatures remain the same
 
 ### Performance Impact
-? **Improved** read performance (O(1) vs O(n))  
-? **Improved** write performance (fine-grained locking)  
-? **Reduced** memory allocations (dictionaries vs lists)  
+- **Improved** read performance (O(1) vs O(n))  
+- **Improved** write performance (fine-grained locking)  
+- **Reduced** memory allocations (dictionaries vs lists)  
 
 ### Behavior Changes
-? **More reliable** under concurrent load  
-? **Predictable** performance characteristics  
-? **No data corruption** possible  
+- **More reliable** under concurrent load  
+- **Predictable** performance characteristics  
+- **No data corruption** possible  
 
 ## Production Considerations
 
 ### When to Use In-Memory with Thread-Safety
-? **Good for:**
+**Good for:**
 - Development and testing
 - Small to medium datasets (< 100k records)
 - Low to medium concurrency (< 100 concurrent users)
 - Temporary/cached data
 
-? **Not recommended for:**
+**Not recommended for:**
 - Large datasets (> 100k records)
 - High concurrency (> 100 concurrent users)
 - Data that must survive restarts
@@ -308,12 +308,12 @@ Parallel.For(0, 100, i =>
 
 The CRM API is now fully thread-safe and production-ready for concurrent workloads:
 
-? **Thread-safe collections** using ConcurrentDictionary  
-? **Atomic operations** using proper locking  
-? **Lock-free reads** for maximum performance  
-? **Fine-grained locking** to minimize contention  
-? **Deadlock-free** with consistent lock ordering  
-? **Globally unique IDs** with Interlocked operations  
+- **Thread-safe collections** using ConcurrentDictionary  
+- **Atomic operations** using proper locking  
+- **Lock-free reads** for maximum performance  
+- **Fine-grained locking** to minimize contention  
+- **Deadlock-free** with consistent lock ordering  
+- **Globally unique IDs** with Interlocked operations  
 
 **Performance:** Optimized for read-heavy API workloads  
 **Reliability:** Safe for concurrent access by multiple threads  

@@ -2,24 +2,24 @@
 
 RESTful API backend for the Customer Relationship Management (CRM) system.
 
-## 📋 Overview
+## Overview
 
 This is the backend API service for the CRM system, providing endpoints for managing customers, invoices, and phone numbers. Built with ASP.NET Core 8.0 Web API.
 
-## ✨ Features
+## Features
 
-- 🌐 RESTful API design
-- 📚 Swagger/OpenAPI documentation
-- 💾 Thread-safe in-memory data storage
-- 🔐 API key authentication for delete operations
-- 🎲 Automatic sample data generation
-- 📊 Comprehensive logging
-- 🔄 CORS support
-- ✅ Model validation
-- ⚡ High-performance concurrent operations
-- 🔒 Thread-safe ID generation
+- RESTful API design
+- Swagger/OpenAPI documentation
+- Thread-safe in-memory data storage
+- API key authentication for delete operations
+- Automatic sample data generation
+- Comprehensive logging
+- CORS support
+- Model validation
+- High-performance concurrent operations
+- Thread-safe ID generation
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Framework**: ASP.NET Core 8.0 Web API
 - **Language**: C# 12.0
@@ -28,12 +28,12 @@ This is the backend API service for the CRM system, providing endpoints for mana
 - **Data Storage**: Thread-safe in-memory collections (ConcurrentDictionary)
 - **Concurrency**: Lock-free reads, fine-grained locking for writes
 
-## 📦 Prerequisites
+## Prerequisites
 
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
 - Port 5030 available (or configure a different port)
 
-## ⚙️ Configuration
+## Configuration
 
 ### Default Settings
 
@@ -105,7 +105,7 @@ Update the `StaticToken` value in `appsettings.json`:
 
 **Important**: If you change the API key, also update it in any client applications consuming this API.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Quick Start
 
@@ -123,7 +123,7 @@ Open your browser to: `http://localhost:5030/swagger`
 
 You should see the Swagger UI with all available endpoints.
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Customers
 
@@ -404,7 +404,7 @@ Deletes all phone numbers for a specific customer.
 
 **Response**: 204 No Content or 401 Unauthorized or 404 Not Found
 
-## 🔐 Authentication
+## Authentication
 
 Delete endpoints require API key authentication.
 
@@ -431,7 +431,7 @@ curl -X DELETE "http://localhost:5030/api/Customers/1" \
 4. Click **Authorize**
 5. Now you can test delete endpoints
 
-## 🎲 Sample Data
+## Sample Data
 
 The API automatically generates sample data on startup:
 
@@ -455,7 +455,7 @@ Set the first parameter to `false`:
 bool customersCreated = AppDB.CreateCustomers(false, 50);
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 AssignmentModule6/
@@ -478,7 +478,7 @@ AssignmentModule6/
 └── AssignmentModule6.csproj      # Project file
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Using Swagger UI (Recommended)
 
@@ -535,7 +535,7 @@ curl -X DELETE "http://localhost:5030/api/Customers/1001" \
      -H "X-API-KEY: ThisIsANewToken"
 ```
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### Port Already in Use
 
@@ -595,7 +595,7 @@ curl -X DELETE "http://localhost:5030/api/Customers/1001" \
    ```
 3. Ensure .NET 8.0 SDK is installed
 
-## ✅ Validation Rules
+## Validation Rules
 
 ### Customer
 - **ID**: Required, must be > 0, must be unique
@@ -614,7 +614,7 @@ curl -X DELETE "http://localhost:5030/api/Customers/1001" \
 - **Number**: Required, 10-20 characters
 - **ID**: Required, must be unique
 
-## 📊 Logging
+## Logging
 
 The API includes comprehensive logging:
 
@@ -644,16 +644,16 @@ builder.Logging.AddConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 ```
 
-## 🔒 Thread Safety
+## Thread Safety
 
 The API is fully thread-safe and optimized for concurrent operations:
 
 ### Thread-Safe Features
-✅ **Lock-free reads** - Multiple threads can read simultaneously without blocking  
-✅ **Fine-grained locking** - Separate locks for customers, invoices, and phone numbers  
-✅ **Atomic ID generation** - Thread-safe unique ID generation using `Interlocked` operations  
-✅ **ConcurrentDictionary** - High-performance thread-safe collections  
-✅ **Deadlock-free** - Consistent lock ordering prevents deadlocks  
+- **Lock-free reads** - Multiple threads can read simultaneously without blocking  
+- **Fine-grained locking** - Separate locks for customers, invoices, and phone numbers  
+- **Atomic ID generation** - Thread-safe unique ID generation using `Interlocked` operations  
+- **ConcurrentDictionary** - High-performance thread-safe collections  
+- **Deadlock-free** - Consistent lock ordering prevents deadlocks  
 
 ### Performance Characteristics
 - **Read Operations**: O(1) lookup, lock-free, unlimited concurrent readers
@@ -677,7 +677,7 @@ For detailed thread-safety documentation, see:
 - `Docs/ThreadSafetyImplementation.md` - Complete technical details
 - `Docs/ThreadSafetyQuickReference.md` - Quick reference guide
 
-## 🚀 Production Deployment
+## Production Deployment
 
 ### Recommendations for Production
 
@@ -725,7 +725,7 @@ export ASPNETCORE_ENVIRONMENT=Production
 export ApiToken__StaticToken=YourSecureProductionToken
 ```
 
-## 📚 API Response Codes
+## API Response Codes
 
 - **200 OK**: Request succeeded
 - **201 Created**: Resource successfully created
@@ -736,7 +736,7 @@ export ApiToken__StaticToken=YourSecureProductionToken
 - **409 Conflict**: Resource already exists (duplicate ID)
 - **500 Internal Server Error**: Unhandled server error
 
-## 💡 Tips and Best Practices
+## Tips and Best Practices
 
 1. **Use Swagger UI** for testing during development
 2. **Check logs** for detailed debugging information
@@ -747,11 +747,11 @@ export ApiToken__StaticToken=YourSecureProductionToken
 7. **Monitor API performance** regularly
 8. **Document API changes** for your team
 
-## 📝 Contributing
+## Contributing
 
 This is an educational project. Improvements and suggestions are welcome!
 
-## 📄 License
+## License
 
 Educational project - see main repository for license information.
 

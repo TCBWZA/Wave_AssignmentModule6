@@ -2,7 +2,7 @@
 
 ## Issue Discovered
 
-### ? Original Problem
+### Original Problem
 The `Bogus.cs` file was using **local ID counters** that reset to 0 on each method call, causing:
 
 1. **ID Collisions** - Multiple calls generated duplicate IDs
@@ -13,12 +13,12 @@ The `Bogus.cs` file was using **local ID counters** that reset to 0 on each meth
 ```csharp
 public static List<Customer> GenerateCustomers(int count)
 {
-    int id = 0;  // ? LOCAL counter - resets every call!
+    int id = 0;  // LOCAL counter - resets every call!
     
     Faker<Customer> faker = new Faker<Customer>()
         .CustomInstantiator(f => new Customer
         {
-            Id = Interlocked.Increment(ref id),  // ? 1, 2, 3...
+            Id = Interlocked.Increment(ref id),  // 1, 2, 3...
             // ...
         });
     // ...
@@ -31,14 +31,14 @@ public static List<Customer> GenerateCustomers(int count)
 var batch1 = Bogus.GenerateCustomers(10);  // IDs: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 
 // Second call
-var batch2 = Bogus.GenerateCustomers(5);   // IDs: 1, 2, 3, 4, 5  ? COLLISION!
+var batch2 = Bogus.GenerateCustomers(5);   // IDs: 1, 2, 3, 4, 5  COLLISION!
 
 // Adding to dictionary
-_customers.TryAdd(1, customer1);  // ? Success
-_customers.TryAdd(1, customer2);  // ? Fails - duplicate key!
+_customers.TryAdd(1, customer1);  // Success
+_customers.TryAdd(1, customer2);  // Fails - duplicate key!
 ```
 
-## ? Solution Implemented
+## Solution Implemented
 
 ### Updated Code (FIXED)
 ```csharp
@@ -47,7 +47,7 @@ public static List<Customer> GenerateCustomers(int count)
     Faker<Customer> faker = new Faker<Customer>()
         .CustomInstantiator(f => new Customer
         {
-            Id = AppDB.GenerateCustomerId(),  // ? Global thread-safe counter
+            Id = AppDB.GenerateCustomerId(),  // Global thread-safe counter
             // ...
         });
     // ...
@@ -60,11 +60,11 @@ public static List<Customer> GenerateCustomers(int count)
 var batch1 = Bogus.GenerateCustomers(10);  // IDs: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 
 // Second call
-var batch2 = Bogus.GenerateCustomers(5);   // IDs: 11, 12, 13, 14, 15  ? No collision!
+var batch2 = Bogus.GenerateCustomers(5);   // IDs: 11, 12, 13, 14, 15  No collision!
 
 // Adding to dictionary
-_customers.TryAdd(1, customer1);   // ? Success
-_customers.TryAdd(11, customer2);  // ? Success
+_customers.TryAdd(1, customer1);   // Success
+_customers.TryAdd(11, customer2);  // Success
 ```
 
 ## Changes Made
@@ -107,7 +107,7 @@ Id = AppDB.GeneratePhoneNumberId()
 
 ## Dictionary Compatibility
 
-### ? List<T> Return Type is Fine
+### List<T> Return Type is Fine
 The methods return `List<T>` which works perfectly with `ConcurrentDictionary<TKey, TValue>`:
 
 ```csharp
@@ -115,7 +115,7 @@ The methods return `List<T>` which works perfectly with `ConcurrentDictionary<TK
 var customers = Bogus.GenerateCustomers(50);  // Returns List<Customer>
 foreach (var customer in customers)
 {
-    _customers.TryAdd(customer.Id, customer);  // ? Works perfectly
+    _customers.TryAdd(customer.Id, customer);  // Works perfectly
 }
 ```
 
@@ -148,7 +148,7 @@ public static Dictionary<long, Customer> GenerateCustomersDict(int count)
 
 ## Thread Safety Analysis
 
-### ? Now Thread-Safe
+### Now Thread-Safe
 ```csharp
 // Multiple threads can safely call generators
 Parallel.Invoke(
@@ -156,20 +156,20 @@ Parallel.Invoke(
     () => { var batch2 = Bogus.GenerateCustomers(100); },
     () => { var batch3 = Bogus.GenerateCustomers(100); }
 );
-// Result: 300 customers with IDs 1-300, all unique ?
+// Result: 300 customers with IDs 1-300, all unique
 ```
 
 ### ID Generation Flow
 ```
 Thread 1: GenerateCustomers(2)
-  ?? AppDB.GenerateCustomerId() ? 1 (atomic)
-  ?? AppDB.GenerateCustomerId() ? 2 (atomic)
+  -> AppDB.GenerateCustomerId() -> 1 (atomic)
+  -> AppDB.GenerateCustomerId() -> 2 (atomic)
 
 Thread 2: GenerateCustomers(2) (simultaneous)
-  ?? AppDB.GenerateCustomerId() ? 3 (atomic)
-  ?? AppDB.GenerateCustomerId() ? 4 (atomic)
+  -> AppDB.GenerateCustomerId() -> 3 (atomic)
+  -> AppDB.GenerateCustomerId() -> 4 (atomic)
 
-Result: All unique IDs (1, 2, 3, 4) ?
+Result: All unique IDs (1, 2, 3, 4)
 ```
 
 ## Testing
@@ -187,7 +187,7 @@ public void TestDuplicateIDs_Before()
     var allIds = batch1.Concat(batch2).Select(c => c.Id).ToList();
     var uniqueIds = allIds.Distinct().ToList();
     
-    Assert.NotEqual(allIds.Count, uniqueIds.Count);  // ? Fails - duplicates exist
+    Assert.NotEqual(allIds.Count, uniqueIds.Count);  // Fails - duplicates exist
 }
 ```
 
@@ -204,7 +204,7 @@ public void TestUniqueIDs_After()
     var allIds = batch1.Concat(batch2).Select(c => c.Id).ToList();
     var uniqueIds = allIds.Distinct().ToList();
     
-    Assert.Equal(allIds.Count, uniqueIds.Count);  // ? Passes - all unique
+    Assert.Equal(allIds.Count, uniqueIds.Count);  // Passes - all unique
 }
 ```
 
@@ -229,26 +229,26 @@ public void TestConcurrentGeneration()
     var uniqueIds = allIds.Distinct().ToList();
     
     Assert.Equal(100, allCustomers.Count);
-    Assert.Equal(100, uniqueIds.Count);  // ? All 100 IDs are unique
+    Assert.Equal(100, uniqueIds.Count);  // All 100 IDs are unique
 }
 ```
 
 ## Impact Assessment
 
-### ? Positive Changes
+### Positive Changes
 - **No ID collisions** - Guaranteed unique IDs across all calls
 - **Thread-safe** - Safe to call from multiple threads
 - **Dictionary compatible** - Works perfectly with ConcurrentDictionary
 - **Consistent** - Uses same ID generation as AppDB.Add* methods
 - **Maintainable** - Single source of truth for ID generation
 
-### ? No Breaking Changes
+### No Breaking Changes
 - Return types unchanged (still `List<T>`)
 - Method signatures unchanged
 - Behavior improved (IDs now globally unique)
 - Performance unchanged (Interlocked operations are extremely fast)
 
-### ?? Performance Impact
+### Performance Impact
 - **Before:** Local `Interlocked.Increment` on local variable
 - **After:** Static `Interlocked.Increment` on static variable
 - **Difference:** Negligible (both are nanoseconds)
@@ -256,13 +256,13 @@ public void TestConcurrentGeneration()
 
 ## Conclusion
 
-### ? Fixed Issues
-1. ? ID collisions eliminated
-2. ? Thread-safe ID generation across all calls
-3. ? Full compatibility with ConcurrentDictionary
-4. ? Consistent with AppDB ID generation strategy
+### Fixed Issues
+1. ID collisions eliminated
+2. Thread-safe ID generation across all calls
+3. Full compatibility with ConcurrentDictionary
+4. Consistent with AppDB ID generation strategy
 
-### ?? Summary
+### Summary
 The `Bogus.cs` generators now:
 - Use AppDB's global ID generators
 - Generate globally unique IDs

@@ -1,15 +1,15 @@
 # Thread-Safety Quick Reference
 
-## ? What's Thread-Safe Now
+## What's Thread-Safe Now
 
 ### All Operations Are Thread-Safe
 The entire `AppDB` class is now thread-safe. You can safely call any method from multiple threads simultaneously.
 
-## ?? Thread-Safety Mechanisms
+## Thread-Safety Mechanisms
 
 ### 1. ConcurrentDictionary (Lock-Free Reads)
 ```csharp
-// ? Safe from any thread - NO LOCKING
+// Safe from any thread - NO LOCKING
 var customer = AppDB.FindCustomer(id);
 var invoice = AppDB.FindInvoice(invoiceNumber);
 var phone = AppDB.FindPhoneNumber(id);
@@ -19,7 +19,7 @@ var invoices = AppDB.GetInvoiceList();
 
 ### 2. Locked Operations
 ```csharp
-// ? Safe - internally locked
+// Safe - internally locked
 AppDB.AddCustomer(customer);
 AppDB.RemoveCustomer(id);
 AppDB.UpdateCustomer(id, customer);
@@ -31,22 +31,22 @@ AppDB.RemovePhoneNumber(id);
 
 ### 3. ID Generation (Interlocked)
 ```csharp
-// ? Safe - atomic operations
+// Safe - atomic operations
 var customerId = AppDB.GenerateCustomerId();
 var invoiceId = AppDB.GenerateInvoiceId();
 var phoneId = AppDB.GeneratePhoneNumberId();
 ```
 
-## ?? Performance Characteristics
+## Performance Characteristics
 
 | Operation | Before | After | Improvement |
 |-----------|--------|-------|-------------|
 | Find by ID | O(n) | O(1) | 100-1000x faster |
 | Add | O(1) | O(1) | Same speed, now safe |
 | Remove | O(n) | O(1) | 100-1000x faster |
-| Read concurrency | ? Unsafe | ? Lock-free | Unlimited readers |
+| Read concurrency | Unsafe | Lock-free | Unlimited readers |
 
-## ?? Usage Examples
+## Usage Examples
 
 ### Concurrent Requests (Safe)
 ```csharp
@@ -64,23 +64,23 @@ Task.WaitAll(
 Parallel.For(0, 1000, i =>
 {
     var customer = new Customer { Name = $"Customer {i}" };
-    AppDB.AddCustomer(customer); // ? Thread-safe
+    AppDB.AddCustomer(customer); // Thread-safe
 });
 ```
 
-## ?? Best Practices
+## Best Practices
 
-### DO ?
+### DO
 - Call any AppDB method from any thread
 - Rely on automatic ID generation
 - Use concurrent operations for better performance
 
-### DON'T ?
+### DON'T
 - Don't try to add external locking (already handled)
 - Don't reuse IDs manually (use generators)
 - Don't modify returned objects while adding (defensive copy)
 
-## ?? Common Patterns
+## Common Patterns
 
 ### Pattern 1: Create Entity with Auto-ID
 ```csharp
@@ -131,7 +131,7 @@ var tasks = Enumerable.Range(1, 100)
 var names = await Task.WhenAll(tasks);
 ```
 
-## ?? Troubleshooting
+## Troubleshooting
 
 ### Issue: "Customer already exists"
 **Cause:** Trying to add customer with existing ID  
@@ -145,7 +145,7 @@ var names = await Task.WhenAll(tasks);
 **Cause:** This shouldn't happen - if it does, report as bug  
 **Solution:** All operations are atomic and consistent
 
-## ?? Load Testing
+## Load Testing
 
 ### Recommended Tests
 
@@ -185,7 +185,7 @@ public void TestConcurrentReadsAndWrites()
 }
 ```
 
-## ?? Tips
+## Tips
 
 1. **Use auto-generated IDs** - Let the system handle uniqueness
 2. **Don't over-lock** - The AppDB methods already handle it
@@ -193,7 +193,7 @@ public void TestConcurrentReadsAndWrites()
 4. **Monitor performance** - Watch for lock contention under heavy load
 5. **Consider caching** - For frequently accessed data
 
-## ?? Support
+## Support
 
 If you encounter thread-safety issues:
 1. Check if you're using the latest version
