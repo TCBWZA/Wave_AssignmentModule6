@@ -1,4 +1,4 @@
-﻿# Assignment Module 6 - API Client Library
+﻿# Wave Assignment Module 6 - API Client Library
 
 .NET 8 RESTful API Client library implementation with comprehensive error handling, asynchronous operations, and authentication support.
 
@@ -18,7 +18,7 @@ This repository contains a complete API Client library project that demonstrates
 ## Repository Structure
 
 ```
-AssignmentModule6/
+Wave_AssignmentModule6/
 ├── AssignmentModule6/              # Main API project
 │   ├── Controllers/                # API controllers
 │   ├── Classes/                    # Domain models
@@ -26,6 +26,8 @@ AssignmentModule6/
 │   ├── Docs/                       # Project documentation
 │   └── README.md                   # API documentation
 ├── AssignmentModule6.Tests/        # Unit tests
+├── Wave_AssignmentModule6.sln      # Solution file
+├── README.md                       # This file
 └── .gitignore                      # Git ignore rules
 ```
 
@@ -39,21 +41,21 @@ AssignmentModule6/
 
 ### Clone the Repository
 
-```
-git clone https://github.com/TCBWZA/AssignmentModule6.git
-cd AssignmentModule6
+```bash
+git clone https://github.com/TCBWZA/Wave_AssignmentModule6.git
+cd Wave_AssignmentModule6
 ```
 
 ### Build the Project
 
-```
+```bash
 dotnet restore
 dotnet build
 ```
 
 ### Run the API
 
-```
+```bash
 cd AssignmentModule6
 dotnet run
 ```
@@ -65,7 +67,7 @@ The API will be available at:
 
 ### Run Tests
 
-```
+```bash
 cd AssignmentModule6.Tests
 dotnet test
 ```
@@ -149,7 +151,7 @@ For detailed API documentation, see [AssignmentModule6/README.md](AssignmentModu
 
 Delete operations require API key authentication:
 
-```
+```http
 X-API-KEY: ThisIsANewToken
 ```
 

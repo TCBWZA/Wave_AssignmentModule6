@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.0.11222.15
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssignmentModule6", "AssignmentModule6\AssignmentModule6.csproj", "{73D77E1A-F663-4150-BC73-093D207CC067}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wave_AssignmentModule6", "AssignmentModule6\Wave_AssignmentModule6.csproj", "{73D77E1A-F663-4150-BC73-093D207CC067}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssignmentModule6.Tests", "AssignmentModule6.Tests\AssignmentModule6.Tests.csproj", "{5CB3511B-7856-4F22-AF2E-6C2DCB5049B6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wave_AssignmentModule6.Tests", "AssignmentModule6.Tests\Wave_AssignmentModule6.Tests.csproj", "{5CB3511B-7856-4F22-AF2E-6C2DCB5049B6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
